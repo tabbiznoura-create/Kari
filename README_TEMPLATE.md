@@ -1,6 +1,6 @@
 # Kraya — base de données de location de voitures
 
-> Brief 12 · Sprint 4 · *Prénom Nom* · *date de rendu*
+> Brief 8 · Sprint 4 · *Noura TABBIZ* · *17/12/2026*
 
 ## 1. Présentation
 
@@ -34,15 +34,17 @@ SGBD choisi : *MySQL x.x / PostgreSQL x.x*
 
 ### ERD
 
-![ERD](docs/erd.png)
+![ERD](/data/docs/ERD.png)
 
 *Si une relation N:N apparaît entre client et véhicule, expliquez ici le rôle de la table pivot.*
 
 ## 4. Choix de modélisation (au moins 3, justifiés)
 
-1. **Choix :** … **Pourquoi :** …
-2. **Choix :** … **Pourquoi :** …
-3. **Choix :** … **Pourquoi :** …
+1. **Choix :** Clé étrangère **Pourquoi :** j'ai ajouté id_client dans la table "reeservation" comme clé étrangère pour relier chaque réservation au client concerné
+
+2. **Choix :** Contrainte CHECK **Pourquoi :** j'ai ajoutée la contrainte CHECK (prix_jour > 0) dans la table Voiture pour garentir que le prix de location par jour soit toujeur positif.
+
+3. **Choix :** absence des table pivot **Pourquoi :** j'ai pas créé de table pivot, car les relations identifiées entre mes entités ne nécessitent pas de relation (N:N)
 
 ## 5. Contraintes d'intégrité
 
