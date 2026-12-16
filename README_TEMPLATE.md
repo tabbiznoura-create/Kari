@@ -8,7 +8,7 @@
 
 ## 2. Installation
 
-SGBD choisi : *MySQL x.x / PostgreSQL x.x*
+SGBD choisi : *MySQL x.x*
 
 ```bash
 # commandes pour créer la base puis exécuter les scripts
@@ -49,7 +49,13 @@ SGBD choisi : *MySQL x.x / PostgreSQL x.x*
 ## 5. Contraintes d'intégrité
 
 | Table | Contrainte | Type (PK, FK, NOT NULL, UNIQUE, DEFAULT, CHECK) | Règle de gestion |
-|---|---|---|---|
+|reservation |id_reservation|PK|---                                    | ---
+| | | | RG-… |
+| | | | RG-… |
+| | | | RG-… |
+| | | | RG-… |
+| | | | RG-… |
+| | | | RG-… |
 | | | | RG-… |
 
 **Suppression d'un véhicule référencé :** *refusée ou en cascade ? Quelle règle, pourquoi ?*
