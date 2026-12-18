@@ -8,14 +8,26 @@
 
 ## 2. Installation
 
-SGBD choisi : *MySQL x.x*
+SGBD choisi : MySQL 26.10.0
 
-```bash
-# commandes pour créer la base puis exécuter les scripts
-# ex. mysql -u root -p < schema.sql
-#     mysql -u root -p kraya < seed.sql
-#     mysql -u root -p kraya < queries.sql
-```
+Prérequis
+
+MySQL Server installé.
+
+MySQL accessible depuis le terminal.
+
+Exécution des scripts
+
+Les commandes suivantes sont à exécuter dans PowerShell, depuis le dossier du projet.
+
+# 1. Créer la base de données et les tables
+mysql -u root -p < schema.sql
+
+# 2. Insérer les données initiales
+mysql -u root -p kari < seed.sql
+
+# 3. Exécuter les requês SQL
+mysql -u root -p kari < queries.sql
 
 ## 3. Modélisation
 
@@ -45,6 +57,30 @@ SGBD choisi : *MySQL x.x*
 2. **Choix :** Contrainte CHECK **Pourquoi :** j'ai ajoutée la contrainte CHECK (prix_jour > 0) dans la table Voiture pour garentir que le prix de location par jour soit toujeur positif.
 
 3. **Choix :** absence des table pivot **Pourquoi :** j'ai pas créé de table pivot, car les relations identifiées entre mes entités ne nécessitent pas de relation (N:N)
+
+4. **Suppression des paiements:**
+
+La clé étrangère entre paiement et reservation utilise ON DELETE CASCADE. Si une réservation est supprimée, ses paiements associés sont également supprimés, conformément à RG-15.
+
+5. Prévention des réservations qui se chevauchent
+
+La règle RG-12 est vérifiée avec une requête SQL de contrôle, car une simple contrainte CHECK ne suffit pas pour comparer les périodes de plusieurs réservations.
+
+ SELECT
+    r1.immatriculation,
+    r1.id_reservation AS reservation_1,
+    r2.id_reservation AS reservation_2
+FROM reservation r1
+JOIN reservation r2
+    ON r1.immatriculation = r2.immatriculation
+    AND r1.id_reservation < r2.id_reservation
+WHERE r1.status <> 'annulee'
+  AND r2.status <> 'annulee'
+  AND r1.date_debut < r2.date_retour
+  AND r2.date_debut < r1.date_retour;
+
+  gaund il y a une retour de 'set Empty' donc il n y a pas de chevauchent selon cette condition. 
+
 
 ## 5. Contraintes d'intégrité
 
